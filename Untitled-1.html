@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechHelp AI 2026 | Твоят интелигентен дигитален асистент</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #2c7be5;
+            --accent: #00d2d3;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --step-bg: #f1f5f9;
+        }
+
+        .dark-mode {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f1f5f9;
+            --step-bg: #334155;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            line-height: 1.6;
+            font-size: 1.4rem;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #1a5bb8);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+        }
+
+        .ai-section {
+            max-width: 850px;
+            margin: -60px auto 30px;
+            padding: 35px;
+            background: var(--card);
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+            text-align: center;
+        }
+
+        .search-wrapper {
+            display: flex;
+            gap: 15px;
+            background: var(--bg);
+            padding: 10px;
+            border-radius: 50px;
+            border: 3px solid var(--primary);
+            align-items: center;
+        }
+
+        input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 15px;
+            font-size: 1.3rem;
+            color: var(--text);
+            outline: none;
+        }
+
+        .icon-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: 0.2s;
+        }
+
+        .icon-btn:hover { transform: scale(1.05); background: var(--accent); }
+        .mic-btn { background: #e74c3c; }
+        .mic-active { animation: pulse 1.5s infinite; background: #c0392b; }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(231, 76, 60, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); }
+        }
+
+        main { max-width: 1000px; margin: 0 auto; padding: 20px; }
+
+        .section-label {
+            font-weight: bold;
+            margin: 30px 0 15px;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .lesson-card {
+            background: var(--card);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .step {
+            display: flex;
+            gap: 20px;
+            padding: 25px;
+            margin: 15px 0;
+            background: var(--step-bg);
+            border-radius: 20px;
+            cursor: pointer;
+            border-left: 8px solid var(--primary);
+            transition: 0.3s;
+        }
+
+        .step.active-reading { border-left-color: #f1c40f; background: rgba(241, 196, 15, 0.1); transform: scale(1.01); }
+        .step.done { opacity: 0.6; border-left-color: #2ecc71; background: #e8f5e9; }
+
+        .num {
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: bold;
+        }
+
+        .action-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .btn-ui {
+            padding: 20px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 1.2rem;
+            transition: 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-ui:hover { transform: translateY(-3px); box-shadow: 0 8px 12px rgba(0,0,0,0.15); }
+
+        .theme-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            font-size: 1.8rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        footer { text-align: center; padding: 60px; opacity: 0.6; font-size: 1rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1><i class="fas fa-brain"></i> TechHelp AI 2026</h1>
+    <p>Твоят дигитален асистент от ново поколение</p>
+</header>
+
+<section class="ai-section">
+    <div class="search-wrapper">
+        <button class="icon-btn mic-btn" id="start-record-btn" onclick="voiceInput()" title="Говорете">
+            <i class="fas fa-microphone"></i>
+        </button>
+        <input type="text" id="aiInput" placeholder="Пиши тук и натисни ENTER..." onkeypress="handleKeyPress(event)">
+        <button class="icon-btn" onclick="aiSearch()" title="Търси">
+            <i class="fas fa-paper-plane"></i>
+        </button>
+    </div>
+    <div id="aiStatus" style="margin-top: 15px; font-weight: bold; color: var(--primary); height: 24px;"></div>
+</section>
+
+<main id="content"></main>
+
+<button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+
+<footer>&copy; 2026 TechHelp AI - Помагаме на всяко поколение да владее бъдещето.</footer>
+
+<script>
+    const topics = {
+        // ОСНОВНИ УРОЦИ
+        viber: {
+            title: "Работа с Viber",
+            steps: [
+                "Натиснете лилавата икона на Viber.",
+                "Изберете човек от списъка с контакти.",
+                "За снимка: Натиснете иконата 'Планина' под полето за писане.",
+                "За край: Натиснете бутона 'Назад' на телефона си."
+            ]
+        },
+        google: {
+            title: "Търсене в Google",
+            steps: [
+                "Отворете Chrome (цветното кръгче).",
+                "Докоснете лентата в средата.",
+                "Напишете въпроса си и натиснете бутона 'Lupa' или ENTER.",
+                "Разгледайте резултатите и изберете заглавие, което ви харесва."
+            ]
+        },
+        
+        // AI УРОЦИ (СЛОЖНИ)
+        chatgpt: {
+            title: "Как да говорим с AI (ChatGPT/Gemini)",
+            steps: [
+                "Отворете приложението ChatGPT или сайта gemini.google.com.",
+                "В полето 'Message' напишете задача: например 'Напиши ми рецепта за мусака'.",
+                "Бъдете специфични: 'Напиши ми имейл до общината за дупка на пътя, бъди любезен'.",
+                "Ако отговорът не ви харесва, напишете: 'Направи го по-кратко' и натиснете ENTER."
+            ]
+        },
+        ai_images: {
+            title: "Генериране на изображения",
+            steps: [
+                "Влезте в AI генератор (напр. Midjourney или DALL-E).",
+                "Напишете описание: 'Котка с очила, която кара колело в парка'.",
+                "Изчакайте 30 секунди, докато изкуственият интелект 'нарисува' картината.",
+                "Натиснете и задръжте върху картинката, за да я запишете в телефона си."
+            ]
+        },
+        ai_safety: {
+            title: "Разпознаване на AI измами (Deepfake)",
+            steps: [
+                "Ако видите видео на политик или звезда, които искат пари - бъдете внимателни.",
+                "Гледайте устата: При AI фалшификатите движението на устните често не съвпада със звука.",
+                "Проверете очите: Фалшивите видеа често имат странно премигване или липса на такова.",
+                "Никога не изпращайте пари на базата на гласово съобщение, преди да сте затворили и звъннали обратно."
+            ]
+        }
+    };
+
+    const contentDiv = document.getElementById('content');
+
+    // Функция за работа с ENTER
+    function handleKeyPress(e) {
+        if (e.keyCode === 13) {
+            aiSearch();
+        }
+    }
+
+    function goHome() {
+        stopSpeech();
+        contentDiv.innerHTML = `
+            <div class="lesson-card">
+                <h2>🏠 Начало</h2>
+                
+                <div class="section-label">Основни умения</div>
+                <div class="action-group">
+                    <button class="btn-ui" style="background:#8e44ad; color:white" onclick="displayLesson('viber')"><i class="fab fa-viber"></i> Viber Уроци</button>
+                    <button class="btn-ui" style="background:#4285f4; color:white" onclick="displayLesson('google')"><i class="fab fa-google"></i> Интернет търсене</button>
+                </div>
+
+                <div class="section-label">Изкуствен интелект (AI)</div>
+                <div class="action-group">
+                    <button class="btn-ui" style="background:#10a37f; color:white" onclick="displayLesson('chatgpt')"><i class="fas fa-robot"></i> Как се ползва AI?</button>
+                    <button class="btn-ui" style="background:#f39c12; color:white" onclick="displayLesson('ai_images')"><i class="fas fa-paint-brush"></i> Рисуване с AI</button>
+                    <button class="btn-ui" style="background:#e74c3c; color:white" onclick="displayLesson('ai_safety')"><i class="fas fa-shield-alt"></i> Пази се от измами</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function aiSearch() {
+        const query = document.getElementById('aiInput').value.toLowerCase();
+        if (!query) return;
+
+        if (query.includes('viber') || query.includes('вайбър')) displayLesson('viber');
+        else if (query.includes('google') || query.includes('гугъл')) displayLesson('google');
+        else if (query.includes('chat') || query.includes('чат') || query.includes('ai')) displayLesson('chatgpt');
+        else if (query.includes('рисува') || query.includes('снимк') || query.includes('картин')) displayLesson('ai_images');
+        else if (query.includes('измам') || query.includes('безопасн') || query.includes('фалшив')) displayLesson('ai_safety');
+        else {
+            contentDiv.innerHTML = `
+                <div class="lesson-card">
+                    <h2>🤖 Търсене в реално време...</h2>
+                    <p>Не намерих готов урок за "<strong>${query}</strong>", но мога да те насоча:</p>
+                    <div class="action-group">
+                        <a href="https://www.google.com/search?q=${encodeURIComponent(query)}" target="_blank" class="btn-ui" style="background:#4285f4; color:white; text-decoration:none">
+                            <i class="fab fa-google"></i> Търси в Google
+                        </a>
+                        <button class="btn-ui" style="background:#64748b; color:white" onclick="goHome()">Назад</button>
+                    </div>
+                </div>
+            `;
+        }
+    }
+
+    function voiceInput() {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+            alert("Браузърът ви не поддържа глас.");
+            return;
+        }
+
+        const recognition = new SpeechRecognition();
+        recognition.lang = 'bg-BG';
+        const micBtn = document.getElementById('start-record-btn');
+        const status = document.getElementById('aiStatus');
+
+        recognition.onstart = () => {
+            micBtn.classList.add('mic-active');
+            status.innerText = "Слушам ви...";
+        };
+
+        recognition.onresult = (event) => {
+            const transcript = event.results[0][0].transcript;
+            document.getElementById('aiInput').value = transcript;
+            aiSearch();
+        };
+
+        recognition.onend = () => {
+            micBtn.classList.remove('mic-active');
+            status.innerText = "";
+        };
+
+        recognition.start();
+    }
+
+    function displayLesson(key) {
+        const topic = topics[key];
+        contentDiv.innerHTML = `
+            <div class="lesson-card">
+                <div class="action-group">
+                    <button class="btn-ui" style="background:#f39c12; color:white" onclick="readSteps('${key}')"><i class="fas fa-volume-up"></i> Прочети урока</button>
+                    <button class="btn-ui" style="background:#e74c3c; color:white" onclick="stopSpeech()"><i class="fas fa-stop"></i> Спри гласа</button>
+                </div>
+                <h2 style="border-bottom: 2px solid var(--primary); padding-bottom:10px;">${topic.title}</h2>
+                <div id="steps-container">
+                    ${topic.steps.map((s, i) => `
+                        <div class="step" id="step-${i}" onclick="this.classList.toggle('done')">
+                            <div class="num">${i+1}</div>
+                            <div class="step-text">${s}</div>
+                        </div>
+                    `).join('')}
+                </div>
+                <button class="btn-ui" style="margin-top:30px; background:#64748b; color:white; width:100%" onclick="goHome()">
+                    <i class="fas fa-home"></i> Върни се в началото
+                </button>
+            </div>
+        `;
+    }
+
+    function readSteps(key) {
+        stopSpeech();
+        const steps = topics[key].steps;
+        let currentStep = 0;
+
+        function speak() {
+            if (currentStep >= steps.length) {
+                clearHighlights();
+                return;
+            }
+
+            const utterance = new SpeechSynthesisUtterance(steps[currentStep]);
+            utterance.lang = 'bg-BG';
+            utterance.rate = 0.9; // Малко по-бавно за яснота
+            
+            utterance.onstart = () => {
+                clearHighlights();
+                document.getElementById(`step-${currentStep}`)?.classList.add('active-reading');
+            };
+
+            utterance.onend = () => {
+                currentStep++;
+                speak();
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+        speak();
+    }
+
+    function clearHighlights() {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active-reading'));
+    }
+
+    function stopSpeech() {
+        window.speechSynthesis.cancel();
+        clearHighlights();
+    }
+
+    function toggleTheme() {
+        document.body.classList.toggle('dark-mode');
+        const icon = document.querySelector('.theme-toggle i');
+        icon.className = document.body.classList.contains('dark-mode') ? 'fas fa-sun' : 'fas fa-moon';
+    }
+
+    goHome();
+</script>
+
+</body>
+</html>
